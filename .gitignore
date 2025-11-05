@@ -1,0 +1,19 @@
+# Ignore Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ignore virtual environment
+venv/
+.venv/
+ENV/
+env/
+env.bak/
+
+# Ignore environment variable files
+.env
+.env.*
+
+# Optional: Ignore logs or temporary files (recommended)
+*.log
+*.tmp
