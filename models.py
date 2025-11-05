@@ -2,7 +2,6 @@ from sqlalchemy import Column, Integer, String, Float, ForeignKey, Table
 from sqlalchemy.orm import relationship
 from database import Base
 
-# Association table for Many-to-Many (Order ↔ Product)
 order_items = Table(
     "order_items",
     Base.metadata,
