@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Float, ForeignKey, Table
+from sqlalchemy import Column, Integer, String, Float, ForeignKey, Table, CheckConstraint
 from sqlalchemy.orm import relationship
 from database import Base
 
@@ -39,5 +39,9 @@ class Product(Base):
     name = Column(String(100))
     category = Column(String(100))
     price = Column(Float)
-
+    available_quantity = Column(Integer, nullable=False, default=0)
     orders = relationship("Order", secondary=order_items, back_populates="products")
+
+    __table_args__ = (
+        CheckConstraint('available_quantity >= 0', name='check_available_quantity_positive'),
+    )
